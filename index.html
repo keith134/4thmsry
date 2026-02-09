@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4th Monthsary - My Farah 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e8d5c4;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255,182,193,0.03) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ENVELOPE SCENE */
+        .envelope-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .envelope-scene.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            perspective: 1000px;
+            margin-bottom: 40px;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 130px;
+            background: linear-gradient(135deg, #fff8f3, #ffe4d6);
+            border: 2px solid #ffc0cb;
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            box-shadow: 0 20px 60px rgba(255, 192, 203, 0.4);
+            animation: breathingGlow 3s ease-in-out infinite;
+        }
+
+        .envelope:hover {
+            transform: scaleY(1.05);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #ffd4e5, #fff8f3);
+            border-radius: 8px 8px 0 0;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(-180deg);
+        }
+
+        .envelope-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #d4686b;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes breathingGlow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(255, 192, 203, 0.4); }
+            50% { box-shadow: 0 20px 80px rgba(255, 192, 203, 0.8); }
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffc0cb;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0% { opacity: 0; transform: translateY(0) translateX(0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100px) translateX(50px); }
+        }
+
+        .opening-text {
+            text-align: center;
+            color: #ffc0cb;
+            font-size: 18px;
+            line-height: 1.8;
+            animation: fadeInBreathe 1.5s ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        .opening-text p {
+            margin: 10px 0;
+        }
+
+        @keyframes fadeInBreathe {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .open-button {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ff6b9d, #ffc0cb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .open-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 45px rgba(255, 107, 157, 0.6);
+        }
+
+        /* MAIN CONTENT */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: heartbeatPulse 1.5s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        @keyframes heartbeatPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LETTER SECTION */
+        .letter-section {
+            margin: 80px 0;
+        }
+
+        .letter-paragraph {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffc0cb;
+            border-radius: 8px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .letter-paragraph:nth-child(1) { animation-delay: 0s; }
+        .letter-paragraph:nth-child(2) { animation-delay: 0.3s; }
+        .letter-paragraph:nth-child(3) { animation-delay: 0.6s; }
+        .letter-paragraph:nth-child(4) { animation-delay: 0.9s; }
+        .letter-paragraph:nth-child(5) { animation-delay: 1.2s; }
+        .letter-paragraph:nth-child(6) { animation-delay: 1.5s; }
+
+        .typing-text {
+            animation: typing 3s steps(40, end);
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #ffc0cb;
+            width: fit-content;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* TIMELINE */
+        .timeline-section {
+            margin: 100px 0;
+            position: relative;
+        }
+
+        .timeline-section h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            animation: heartbeatPulse 1.5s ease-in-out infinite;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #ffc0cb, transparent);
+        }
+
+        .timeline-card {
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .timeline-card:nth-child(1) { animation-delay: 0s; }
+        .timeline-card:nth-child(2) { animation-delay: 0.3s; }
+        .timeline-card:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-card:nth-child(4) { animation-delay: 0.9s; }
+
+        .timeline-card:nth-child(odd) {
+            margin-left: 0;
+            text-align: right;
+            padding-right: 52%;
+        }
+
+        .timeline-card:nth-child(even) {
+            margin-left: 52%;
+            text-align: left;
+            padding-left: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffc0cb;
+            border: 4px solid #0f0c29;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 20px;
+            box-shadow: 0 0 20px rgba(255, 192, 203, 0.6);
+        }
+
+        .timeline-card:nth-child(odd) .timeline-dot {
+            animation: floatUp 2s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .card-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 192, 203, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #ffc0cb;
+        }
+
+        .card-content p {
+            color: #d4a574;
+            font-style: italic;
+        }
+
+        /* FINAL LETTER */
+        .final-letter {
+            margin: 100px 0;
+            padding: 60px 40px;
+            background: rgba(255, 248, 243, 0.08);
+            border: 2px solid #ffc0cb;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 192, 203, 0.3);
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .final-letter::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffc0cb, transparent);
+            filter: blur(20px);
+            opacity: 0.6;
+        }
+
+        .final-letter h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #ffc0cb;
+        }
+
+        .final-letter p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #e8d5c4;
+        }
+
+        .hearts {
+            font-size: 24px;
+            margin: 20px 0;
+            letter-spacing: 10px;
+            animation: heartbeatPulse 1.5s ease-in-out infinite;
+        }
+
+        .signature {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 192, 203, 0.3);
+            font-style: italic;
+            font-size: 16px;
+            color: #d4a574;
+        }
+
+        /* MUSIC CONTROLS */
+        .music-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 500;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d, #ffc0cb);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+        }
+
+        /* FLOATING HEARTS */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: rise 3s ease-in-out forwards;
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(100px) scale(0.5);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .letter-paragraph { font-size: 16px; padding: 15px 20px; }
+            .timeline::before { left: 20px; }
+            .timeline-card:nth-child(odd),
+            .timeline-card:nth-child(even) {
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 60px;
+                padding-right: 0;
+                text-align: left;
+            }
+            .timeline-card:nth-child(odd) .timeline-dot,
+            .timeline-card:nth-child(even) .timeline-dot {
+                left: 20px;
+            }
+            .final-letter { padding: 40px 20px; }
+            .music-controls { bottom: 20px; right: 20px; }
+            .envelope { width: 150px; height: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- FLOATING HEARTS -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ENVELOPE SCENE -->
+    <div class="envelope-scene" id="envelopeScene">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="sparkles" id="sparkles"></div>
+                <div class="envelope-text">💌</div>
+            </div>
+        </div>
+        <div class="opening-text">
+            <p>Open me... 💌</p>
+            <p>Open This With Your Heart ❤️</p>
+            <p>✨ Click the envelope to begin...</p>
+            <p>❤️✨💕✨❤️💕❤️✨⏸️</p>
+            <p>Click to play...</p>
+        </div>
+        <button class="open-button" id="openBtn">Open Your Gift 💌</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <h1>Four Months With You ❤️</h1>
+            <p>No matter where you are... I'm choosing you.</p>
+            <p style="font-size: 16px; margin-top: 30px;">Scroll slowly... take your time 🌙</p>
+        </section>
+
+        <!-- LETTER SECTION -->
+        <section class="letter-section">
+            <div class="letter-paragraph typing-text">Hello my farah lablab,</div>
+            <div class="letter-paragraph">I'm writing this to you in a moment where I miss you more than my words can hold. These past four months have been the most beautiful, chaotic, busy blur of my life—and somehow, through it all, every single day I found myself thinking about you. Maybe it was at 2 AM when I couldn't sleep, or between back-to-back meetings when I'd steal a glance at my phone hoping to see your name there. Even without our calls, without seeing your face in person as much as we want, you're always there—right here in my chest, in every breath.</div>
+            <div class="letter-paragraph">I know these months have been hard. We're both so busy. Sometimes a whole week passes and all we have are quick text exchanges, little reminders between the chaos that "I love you" and "I'm thinking of you." It's not the romance we dreamed of—no long phone calls where we laugh until our sides hurt, no spontaneous visits, no stolen moments under the stars. But here's what I realize: this is ours too. This is our love story. It's not just the perfect moments; it's the commitment we make to each other even when it's inconvenient, even when life is pulling us in a thousand directions.</div>
+            <div class="letter-paragraph">Do you know what amazes me most? That despite the distance and the time, when we do get to see each other or hear each other's voice, it's like no time has passed at all. You still make my heart race. Your laugh still echoes in my mind for hours after we've said goodbye. Every message from you is like a little light in my darkness, a reminder that I'm loved by someone who gets me—really gets me.</div>
+            <div class="letter-paragraph">I want you to know that every late night I stay up to reply to you, every morning I wake up thinking about you, every moment I prioritize you even when I'm exhausted—it's not a burden. It's a privilege. You're worth the effort. You're worth staying up for. You're worth showing up for, even when the world is trying to keep us apart.</div>
+            <div class="letter-paragraph">These four months haven't been what we imagined, but they've taught me something invaluable: true love isn't just about the grand gestures or the perfect timing. It's about choosing. It's about choosing to send that text even when you're tired. It's about choosing to think of each other across the distance. It's about building something so strong that nothing—not time, not distance, not a busy schedule—can break it.</div>
+            <div class="letter-paragraph">So here's my promise to you, written in this moment where the night is quiet and my heart is loud: I will keep choosing you. I will keep finding ways to let you know you matter, even in the smallest of ways. I will keep loving you, even on the days when we don't talk much. I will be here, holding space for you, because you are extraordinary and you deserve someone who never stops fighting for what we have.</div>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section class="timeline-section">
+            <h2>Our Timeline ✨</h2>
+            <div class="timeline">
+            <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="card-content">
+                <h3>Month 1️⃣</h3>
+                <p>The beginning of forever. Where it all started—a moment that changed everything. Every word, every laugh, every moment felt like coming home.</p>
+                </div>
+            </div>
+            <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="card-content">
+                <h3>Month 2️⃣</h3>
+                <p>Growing deeper. We started to really know each other—your dreams, your fears, your perfect weird little habits. You became more than someone I love; you became someone I truly see.</p>
+                </div>
+            </div>
+            <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="card-content">
+                <h3>Month 3️⃣</h3>
+                <p>Testing our strength. The busy season began, yet somehow we held on. We learned that love isn't always convenient—sometimes it's just faith and a text that says "I'm still here."</p>
+                </div>
+            </div>
+            <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="card-content">
+                <h3>Month 4️⃣</h3>
+                <p>This moment right now. Us, despite everything. Me, pouring my heart into these words, hoping you feel the weight of how much I love you. Here's to many more months, my love.</p>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- FINAL LETTER -->
+        <section class="final-letter">
+            <h2>My Dearest,</h2>
+            <p>If the world suddenly stopped and all that existed was this moment—just you and me and this infinite love between us—I would be complete. You are my favorite person. You are the reason my phone lights up and my heart races. You are the first thought when I wake and the last prayer before I sleep.</p>
+            <p>I'm not perfect, and these circumstances aren't perfect, but what we have is real and true and so beautifully ours. Every incomplete conversation, every late-night text, every moment we steal just to say "hi"—it's all adding up to a lifetime I want to build with you.</p>
+            <p>So take this letter. Hold it close on the days when you miss me too much. Remember that the distance doesn't define us; our choice does. And I will always, always choose you.</p>
+            <p style="margin-top: 30px; font-size: 20px;">Four months down, forever to go.</p>
+            <div class="hearts">💫 ✨ 💫 ✨ 💫</div>
+            <p style="margin-top: 30px; font-size: 18px;">All my love, always</p>
+            <div class="hearts">❤️ 💕 ❤️</div>
+            <div class="signature">
+            <p>Created with endless love on our 4th monthsary</p>
+            <p>"No Matter Where You Are" - Us The Duo</p>
+            <p style="margin-top: 15px; font-weight: bold;">(to my love FARAH FROM YOUR LOVING BOY FRIEND KEITH)</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- MUSIC CONTROLS -->
+    <div class="music-controls">
+        <button class="music-btn" id="playBtn" title="Play">🎵</button>
+        <button class="music-btn" id="pauseBtn" title="Pause">⏸️</button>
+    </div>
+
+    <!-- AUDIO ELEMENT - Place your MP3 file in the same folder with name: _No Matter Where You Are (Wedding Version)_ - Us The Duo (1).mp3 -->
+    <audio id="bgMusic" preload="none">
+        <source src="./_No Matter Where You Are (Wedding Version)_ - Us The Duo (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const openBtn = document.getElementById('openBtn');
+        const envelopeScene = document.getElementById('envelopeScene');
+        const bgMusic = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const sparklesContainer = document.getElementById('sparkles');
+        const floatingHeartsContainer = document.getElementById('floatingHearts');
+
+        let isOpen = false;
+
+        // Create sparkles
+        function createSparkles() {
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        // Open envelope
+        function openEnvelope() {
+            if (isOpen) return;
+            isOpen = true;
+
+            envelope.classList.add('open');
+            
+            setTimeout(() => {
+                envelopeScene.classList.add('hidden');
+                startAudio();
+                createFloatingHearts();
+            }, 1200);
+        }
+
+        // Start audio with fade in
+        function startAudio() {
+            bgMusic.volume = 0;
+            bgMusic.play().catch(() => console.log('Audio play delayed'));
+            let vol = 0;
+            const fadeIn = setInterval(() => {
+                vol += 0.02;
+                bgMusic.volume = Math.min(vol, 0.5);
+                if (vol >= 0.5) clearInterval(fadeIn);
+            }, 100);
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '-30px';
+                heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+                floatingHeartsContainer.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 5000);
+            }, 800);
+        }
+
+        // Music controls
+        playBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+            }
+        });
+
+        pauseBtn.addEventListener('click', () => {
+            bgMusic.pause();
+        });
+
+        // Event listeners
+        envelope.addEventListener('click', openEnvelope);
+        openBtn.addEventListener('click', openEnvelope);
+
+        // Loop music
+        bgMusic.addEventListener('ended', () => {
+            bgMusic.currentTime = 0;
+            bgMusic.play();
+        });
+
+        // Initialize sparkles
+        createSparkles();
+    </script>
+</body>
+</html>
